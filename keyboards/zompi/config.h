@@ -29,11 +29,15 @@
 
 #define MATRIX_ROWS 8
 #define MATRIX_COLS 5
-#define RGBLIGHT_LIMIT_VAL 180
-#define MATRIX_ROW_PINS { GP2, GP3, GP4, GP5 }
-#define MATRIX_COL_PINS { GP6, GP7, GP8, GP14, GP15 }
+#define MATRIX_ROW_PINS { GP9, GP10, GP4, GP5 }
+#define MATRIX_COL_PINS { GP6, GP7, GP8, GP11, GP12 }
 
-#define DIODE_DIRECTION ROW2COL
-
-#define DEBOUNCE 5
+#ifdef OLED_ENABLE
+#    define OLED_DISPLAY_128X32
+#define I2C1_SCL_PIN        GP3
+#define I2C1_SDA_PIN        GP2
+#define I2C_DRIVER I2CD2
+#define OLED_BRIGHTNESS 128
+//#define OLED_FONT_H "keyboards/mlego/m65/lib/glcdfont.c"
+#endif
 
