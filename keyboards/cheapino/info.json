@@ -1,6 +1,6 @@
 {
     "manufacturer": "Thomas Haukland",
-    "keyboard_name": "cheapino",
+    "keyboard_name": "cheapino2",
     "maintainer": "tompi",
     "bootloader": "rp2040",
     "diode_direction": "ROW2COL",
@@ -16,15 +16,15 @@
         "split_3x5_3"
     ],
     "matrix_pins": {
-        "cols": ["GP0", "GP0", "GP1", "GP1", "GP2", "GP2", "GP29", "GP29", "GP28", "GP28", "GP27", "GP27"],
-        "rows": ["GP6", "GP5", "GP4", "GP3"]
+        "cols": ["GP0", "GP0", "GP1", "GP1", "GP2", "GP2", "GP14", "GP14", "GP15", "GP15", "GP26", "GP26"],
+        "rows": ["GP3", "GP4", "GP5", "GP6", "GP27", "GP28", "GP29", "GP8"]
     },
     "processor": "RP2040",
     "url": "",
     "usb": {
         "device_version": "1.0.0",
         "pid": "0x0000",
-        "vid": "0xFEED"
+        "vid": "0xFEE3"
     },
     "layouts": {
         "LAYOUT_split_3x5_3": {
