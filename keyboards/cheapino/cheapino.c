@@ -1,5 +1,6 @@
 #include "wait.h"
 #include "quantum.h"
+#include "print.h"
 
 // This is to keep state between callbacks, when it is 0 the
 // initial RGB flash is finished
@@ -40,6 +41,49 @@ void keyboard_post_init_user(void) {
 
     // Flash a little on start
     defer_exec(50, flash_led, NULL);
+}
+
+layer_state_t layer_state_set_user(layer_state_t state) {
+    uint8_t layer = get_highest_layer(state);
+    uprintf("Layer changed: %d\n", layer); // Debug print
+
+    uint8_t hue = 0;
+    switch (layer) {
+        case 9: // function
+            hue = 169;
+            tap_code(KC_F19);
+            break;
+        case 7: // number
+            hue = 43;
+            tap_code(KC_F18);
+            break;
+    case 8: // symbol
+            hue = 85;
+            tap_code(KC_F17);
+            break;
+        case 6: // symbol
+            hue = 120;
+            tap_code(KC_F16);
+            break;
+        case 4: // navigation
+            hue = 180;
+            tap_code(KC_F15);
+            break;
+        case 5: // mouse
+            hue = 220;
+            tap_code(KC_F14);
+            break;
+        default: // 0 base
+            hue = 0;
+            tap_code(KC_F13);
+            break;
+    }
+
+    uint8_t sat = rgblight_get_sat();
+    uint8_t val = rgblight_get_val();
+    rgblight_sethsv(hue, sat, val);
+
+    return state;
 }
 
 // Make the builtin RGB led show different colors per layer:
