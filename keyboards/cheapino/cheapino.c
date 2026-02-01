@@ -48,36 +48,49 @@ layer_state_t layer_state_set_user(layer_state_t state) {
     uprintf("Layer changed: %d\n", layer); // Debug print
 
     uint8_t hue = 0;
+    uint16_t fkey = KC_F13; // Default to F13 for base layer
+    
     switch (layer) {
         case 9: // function
             hue = 169;
-            tap_code(KC_F19);
+            fkey = KC_F19;
             break;
         case 7: // number
             hue = 43;
-            tap_code(KC_F18);
+            fkey = KC_F18;
             break;
     case 8: // symbol
             hue = 85;
-            tap_code(KC_F17);
+            fkey = KC_F17;
             break;
-        case 6: // symbol
+        case 6: // media
             hue = 120;
-            tap_code(KC_F16);
+            fkey = KC_F16;
             break;
         case 4: // navigation
             hue = 180;
-            tap_code(KC_F15);
+            fkey = KC_F15;
             break;
         case 5: // mouse
             hue = 220;
-            tap_code(KC_F14);
+            fkey = KC_F14;
             break;
         default: // 0 base
             hue = 0;
-            tap_code(KC_F13);
+            fkey = KC_F13;
             break;
     }
+
+    // Send Hyper+F-key (Cmd+Ctrl+Alt+Shift+F-key)
+    register_code(KC_LGUI);
+    register_code(KC_LCTL);
+    register_code(KC_LALT);
+    register_code(KC_LSFT);
+    tap_code(fkey);
+    unregister_code(KC_LSFT);
+    unregister_code(KC_LALT);
+    unregister_code(KC_LCTL);
+    unregister_code(KC_LGUI);
 
     uint8_t sat = rgblight_get_sat();
     uint8_t val = rgblight_get_val();
