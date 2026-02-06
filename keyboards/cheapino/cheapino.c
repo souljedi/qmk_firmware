@@ -81,16 +81,8 @@ layer_state_t layer_state_set_user(layer_state_t state) {
             break;
     }
 
-    // Send Hyper+F-key (Cmd+Ctrl+Alt+Shift+F-key)
-    register_code(KC_LGUI);
-    register_code(KC_LCTL);
-    register_code(KC_LALT);
-    register_code(KC_LSFT);
+    // Send F-key only (previous behavior)
     tap_code(fkey);
-    unregister_code(KC_LSFT);
-    unregister_code(KC_LALT);
-    unregister_code(KC_LCTL);
-    unregister_code(KC_LGUI);
 
     uint8_t sat = rgblight_get_sat();
     uint8_t val = rgblight_get_val();
