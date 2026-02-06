@@ -40,6 +40,27 @@ MIRYOKU_LAYER_LIST
 };
 
 
+// T key: tap T, hold F21
+
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    static uint16_t t_timer;
+    
+    if (keycode == KC_T) {
+        if (record->event.pressed) {
+            t_timer = timer_read();
+        } else {
+            if (timer_elapsed(t_timer) < TAPPING_TERM) {
+                tap_code(KC_T);
+            } else {
+                tap_code(KC_F21);
+            }
+        }
+        return false;
+    }
+    return true;
+}
+
+
 // keymap
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
